@@ -8,7 +8,7 @@ from services.professorService import professorService
 class Ui:
 
     def __init__(self):
-        self.aluno_services = Services(DAOEntity())
+        self.aluno_services = alunoService(DAOEntity())
         self.MENU_OPTIONS = [
             (1, "Professor", self.menu_entity_one),
             (2, "Aluno", self.menu_entity_two),
@@ -46,7 +46,7 @@ class Ui:
         nome = input("Nome do aluno: ")
         idade = self._ler_idade()
         ativo = self._ler_ativo()
-        opcoes = ", ".join(Entity.CASAS_PERMITIDAS)
+        opcoes = ", ".join(Aluno.CASAS_PERMITIDAS)
         casaMagica = input(f"Casa Mágica ({opcoes}): ")
         return nome, idade, ativo, casaMagica
 
