@@ -16,7 +16,7 @@ class ProfessorService:
         if not isinstance(ativo, bool):
             raise ValueError("O status ativo deve ser um valor booleano.")
         
-        if especialidade is null or especialidade is "":
+        if especialidade is "":
             especialidade = "Não Informado"
 
 
