@@ -162,13 +162,12 @@ class Ui:
         aluno_id = self._ler_id()
         aluno = self.aluno_services.get(aluno_id)
         print(f"Registro selecionado: {aluno}")
-        confirmacao = input("Confirma a exclusão? (S/N): ").strip().upper()
-        if confirmacao == "S":
         if self._confirmar_exclusao():
             self.aluno_services.delete(aluno_id)
             print("Aluno excluído com sucesso!")
         else:
             print("Operação cancelada.")
+
 
     def _excluir_em_lote(self):
         print("\n--- EXCLUSÃO EM LOTE ---")
