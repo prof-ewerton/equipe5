@@ -11,10 +11,13 @@ class ProfessorService:
             raise ValueError("O nome é obrigatório e não pode conter apenas espaços em branco.")
 
         if isinstance(experiencia, bool) or not isinstance(experiencia, int) or experiencia < 0:
-            raise ValueError("A idade deve ser um número inteiro maior ou igual a zero.")
+            raise ValueError("A experiência deve ser um número inteiro maior ou igual a zero.")
 
         if not isinstance(ativo, bool):
             raise ValueError("O status ativo deve ser um valor booleano.")
+        
+        if especialidade is null or especialidade is "":
+            especialidade = "Não Informado"
 
 
     def create(self, nome, experiencia, ativo, especialidade):
@@ -45,7 +48,7 @@ class ProfessorService:
             raise ValueError("O nome é obrigatório e não pode ser vazio.")
 
         professor_existe.nome = nome.strip()
-        professor_existe.especialidade = especialidade.strip() if especialidade else ""
+        professor_existe.especialidade = especialidade.strip() if especialidade else "Não Informado"
         self.repository.update(professor_existe)
         return professor_existe
 

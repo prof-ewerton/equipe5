@@ -8,8 +8,8 @@ class DAOProfessor:
         connection = get_db_connection()
         try:
             cursor = connection.execute(
-                "INSERT INTO professor (nome, especialidade, experiencia, ativo) VALUES (?, ?, ?, ?)",
-                (professor.nome, professor.especialidade, int(professor.experiencia), bool(professor.ativo),
+                "INSERT INTO professor (nome, experiencia, especialidade, ativo) VALUES (?, ?, ?, ?)",
+                (professor.nome, int(professor.experiencia), professor.especialidade, bool(professor.ativo),
             )
             )
             connection.commit()
@@ -22,15 +22,15 @@ class DAOProfessor:
         connection = get_db_connection()
         try:
             cursor = connection.execute(
-                "SELECT id, nome, especialidade, experiencia, ativo FROM professor"
+                "SELECT id, nome, experiencia, especialidade, ativo FROM professor"
             )
             rows = cursor.fetchall()
             return [
                 Professor(
                     nome=row[1],
-                    especialidade=row[2],
-                    experiencia=bool(row[3]),
-                    ativo=row[4],
+                    experiencia=int(row[2]),
+                    especialidade=row[3],
+                    ativo=bool(row[4]),
                     id=row[0],
                 )
                 for row in rows
@@ -42,7 +42,7 @@ class DAOProfessor:
         connection = get_db_connection()
         try:
             cursor = connection.execute(
-                "SELECT id, nome, especialidade, experiencia, ativo FROM professor WHERE id = ?",
+                "SELECT id, nome, experiencia, especialidade, ativo FROM professor WHERE id = ?",
                 (professor_id,),
             )
             row = cursor.fetchone()
@@ -50,9 +50,9 @@ class DAOProfessor:
                 return None
             return Professor(
                 nome=row[1],
-                especialidade=row[2],
-                experiencia=bool(row[3]),
-                ativo=row[4],
+                experiencia=int(row[2]),
+                especialidade=row[3],
+                ativo=bool(row[4]),
                 id=row[0],
             )
         finally:
@@ -62,11 +62,11 @@ class DAOProfessor:
         connection = get_db_connection()
         try:
             cursor = connection.execute(
-                "UPDATE professor SET nome = ?, especialidade = ?, experiencia = ?, ativo = ? WHERE id = ?",
+                "UPDATE professor SET nome = ?, experiencia = ?, especialidade = ?, ativo = ? WHERE id = ?",
                 (
                     professor.nome,
-                    professor.especialidade,
                     int(professor.experiencia),
+                    professor.especialidade,
                     professor.ativo,
                     professor.id,
                 ),

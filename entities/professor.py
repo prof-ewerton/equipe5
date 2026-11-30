@@ -8,5 +8,5 @@ class Professor:
 
     def __str__(self):
         situacao = "Ativo" if self.ativo else "Inativo"
-        especialidade_exibicao = self.especialidade if self.especialidade else "Não informado"
-        return f"ID: {self.id} | Nome: {self.nome} | Experiência: {self.experiencia} | Especialidade: {especialidade_exibicao} | Situação: {situacao}"
+        especialidade_vazia = self.especialidade if self.especialidade else "Não Informado"
+        return f"ID: {self.id} | Nome: {self.nome} | Experiência: {self.experiencia} | Especialidade: {especialidade_vazia} | Situação: {situacao}"
