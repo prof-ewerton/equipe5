@@ -17,12 +17,12 @@ class alunoService:
             raise ValueError("O status ativo deve ser um valor booleano.")
 
         if casaMagica not in Aluno.CASAS:
-            opcoes = ", ".join(Entity.CASAs)
+            opcoes = ", ".join(Aluno.CASAS)
             raise ValueError(f"Casa mágica inválida. Digite exatamente uma das opções: {opcoes}.")
 
     def create(self, nome, idade, ativo, casaMagica):
         self._validar_dados(nome, idade, ativo, casaMagica)
-        aluno = Entity(
+        aluno = Aluno(
             nome=nome.strip(),
             idade=idade,
             ativo=ativo,

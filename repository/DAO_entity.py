@@ -5,7 +5,7 @@ from entities.entity import Aluno
 class DAOEntity:
 
     def create(self, aluno):
-        connection = get_connection()
+        connection = get_db_connection()
         try:
             cursor = connection.execute(
                 "INSERT INTO aluno (nome, idade, ativo, casaMagica) VALUES (?, ?, ?, ?)",
