@@ -1,5 +1,5 @@
 from database.connection import get_db_connection
-from entities.entity import Entity
+from entities.entity import Aluno
 
 
 class DAOEntity:
