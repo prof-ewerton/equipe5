@@ -6,7 +6,7 @@ def install():
 
     try:
         connection.execute("DROP TABLE IF EXISTS aluno")
-        connection.execute("DROP TABLE IF EXISTS professores")
+        connection.execute("DROP TABLE IF EXISTS professor")
 
         connection.execute("""
 
