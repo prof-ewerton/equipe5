@@ -6,9 +6,10 @@ def install():
 
     try:
         connection.execute("DROP TABLE IF EXISTS aluno")
-        connection.execute("DROP TABLE IF EXISTS professores")
+        connection.execute("DROP TABLE IF EXISTS professor")
 
         connection.execute("""
+
             CREATE TABLE aluno (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
@@ -19,7 +20,7 @@ def install():
         """)
 
         connection.execute("""
-            CREATE TABLE professores (
+            CREATE TABLE professor (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
                 experiencia INTEGER NOT NULL,
@@ -50,23 +51,23 @@ def install():
         )
 
         connection.execute(
-            "INSERT INTO professores (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
+            "INSERT INTO professor (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
             ("Carlos Azevedo", 1, 0, "Magia de fogo"),
         )
         connection.execute(
-            "INSERT INTO professores (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
+            "INSERT INTO professor (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
             ("João Silva", 5, 1, "Magia de fogo"),
         )
         connection.execute(
-            "INSERT INTO professores (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
+            "INSERT INTO professor (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
             ("José Araújo", 10, 1, "Magia Sombria"),
         )
         connection.execute(
-            "INSERT INTO professores (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
+            "INSERT INTO professor (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
             ("Lucas Souza", 6, 0, "Magia de defesa"),
         )
         connection.execute(
-            "INSERT INTO professores (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
+            "INSERT INTO professor (nome, experiencia, ativo, especialidade) VALUES (?, ?, ?, ?)",
             ("Hugo Almeida", 7, 1, "Magia de defesa"),
         )
 

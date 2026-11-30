@@ -1,18 +1,94 @@
 from entities.entity import Aluno
-from repository.DAO_entity import DAOEntity
-from services.alunoService import alunoService
 from entities.professor import Professor
+from repository.DAO_entity import DAOEntity
 from repository.DAOprofessor import DAOProfessor
-from services.professorService import professorService
+from services.professorService import ProfessorService
+from services.alunoService import alunoService
+
 
 class Ui:
 
     def __init__(self):
+        self.professor_services = ProfessorService(DAOProfessor())
         self.aluno_services = alunoService(DAOEntity())
         self.MENU_OPTIONS = [
             (1, "Professor", self.menu_entity_one),
             (2, "Aluno", self.menu_entity_two),
         ]
+        
+    def _ler_id_professor(self, prompt="Informe o ID do professor: "):
+        valor = input(prompt).strip()
+        if not valor.isdigit():
+            raise ValueError("Identificador inválido. Informe um número inteiro positivo.")
+        return int(valor)
+
+    def _ler_experiencia(self, prompt="Experiencia (inteiro): "):
+        valor = input(prompt).strip()
+        try:
+            numero = int(valor)
+        except ValueError:
+            raise ValueError("Experiência inválida. Informe um número inteiro.")
+        if numero < 0:
+            raise ValueError("A Experiência não pode ser negativa.")
+        return numero
+
+    def _ler_professor_ativo(self, prompt="Professor ativo? (S/N ou True/False): "):
+        valor = input(prompt).strip().lower()
+        if valor in ("s", "sim", "true", "1"):
+            return True
+        if valor in ("n", "nao", "não", "false", "0"):
+            return False
+        raise ValueError("Valor booleano inválido. Informe S/N ou True/False.")
+
+    def _solicitar_dados_professor(self):
+        nome = input("Nome do professor: ")
+        experiencia = self._ler_experiencia()
+        ativo = self._ler_professor_ativo()
+        especialidade = input(f"Especialidade: ")
+        return nome, experiencia, ativo, especialidade
+
+    def _cadastrar_professor(self):
+        nome, experiencia, ativo, especialidade = self._solicitar_dados_professor()
+        professor = self.professor_services.create(nome, experiencia, ativo, especialidade)
+        print(f"Professor cadastrado com sucesso! ID atribuído: {professor.id}")
+
+    def _listar_professores(self):
+        professores = self.professor_services.list()
+        if not professores:
+            print("Nenhum registro disponível.")
+            return
+        print("\n--- LISTA DE PROFESSORES ---")
+        for professor in professores:
+            print(professor)
+
+    def _consultar_professor_por_id(self):
+        professor_id = self._ler_id_professor()
+        professor = self.professor_services.get(professor_id)
+        status_ativo = "Sim" if professor.ativo else "Não"
+        print("\n--- DETALHES DO PROFESSOR ---")
+        print(f"ID: {professor.id}")
+        print(f"Nome: {professor.nome}")
+        print(f"Experiencia: {professor.experiencia}")
+        print(f"Ativo: {status_ativo}")
+        print(f"Especialidade: {professor.especialidade}")
+
+    def _atualizar_professor(self):
+        professor_id = self._ler_id_professor()
+        self.professor_services.get(professor_id)
+        nome, experiencia, ativo, especialidade = self._solicitar_dados_professor()
+        self.professor_services.update(professor_id, nome, experiencia, ativo, especialidade)
+        print("Professor atualizado com sucesso!")
+
+    def _excluir_professor(self):
+        professor_id = self._ler_id_professor()
+        professor = self.professor_services.get(professor_id)
+        print(f"Registro selecionado: {professor}")
+        confirmacao = input("Confirma a exclusão? (S/N): ").strip().upper()
+        if confirmacao == "S":
+            self.professor_services.delete(professor_id)
+            print("Professor excluído com sucesso!")
+        else:
+            print("Operação cancelada.")
 
     def _ler_id(self, prompt="Informe o ID do aluno: "):
         valor = input(prompt).strip()
@@ -91,6 +167,7 @@ class Ui:
             print("Aluno excluído com sucesso!")
         else:
             print("Operação cancelada.")
+
 
     def _excluir_em_lote(self):
         print("\n--- EXCLUSÃO EM LOTE ---")
@@ -208,6 +285,24 @@ class Ui:
 
             option = input("Escolha uma opção: ").strip()
 
+            try:
+                if option == "0":
+                    print("Voltando ao menu principal...")
+                    break
+                elif option == "1":
+                    self._cadastrar_professor()
+                elif option == "2":
+                    self._listar_professores()
+                elif option == "3":
+                    self._consultar_professor_por_id()
+                elif option == "4":
+                    self._atualizar_professor()
+                elif option == "5":
+                    self._excluir_professor()
+                else:
+                    print("Opção inválida. Tente novamente.")
+            except ValueError as e:
+                print(f"Aviso: {e}")
             if option == "0":
                 print("Voltando ao menu principal...")
                 break
@@ -248,3 +343,4 @@ class Ui:
                     print("Opção inválida. Tente novamente.")
             except ValueError as e:
                 print(f"Aviso: {e}")
+                
