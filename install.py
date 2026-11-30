@@ -1,8 +1,8 @@
-from database.connection import get_connection
+from database.connection import get_db_connection
 
 
 def install():
-    connection = get_connection()
+    connection = get_db_connection()
 
     try:
         connection.execute("""
@@ -16,7 +16,7 @@ def install():
             """)
 
         connection.execute("""
-            CREATE TABLE IF NOT EXISTS professores (
+            CREATE TABLE IF NOT EXISTS professor (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
                 experiencia INTEGER NOT NULL,

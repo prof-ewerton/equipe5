@@ -79,7 +79,7 @@ class Ui:
         print("Professor atualizado com sucesso!")
 
     def _excluir_professor(self):
-        professor_id = self._ler_id()
+        professor_id = self._ler_id_professor()
         professor = self.professor_services.get(professor_id)
         print(f"Registro selecionado: {professor}")
         confirmacao = input("Confirma a exclusão? (S/N): ").strip().upper()

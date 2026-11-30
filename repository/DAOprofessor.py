@@ -1,11 +1,11 @@
-from database.connection import get_connection
+from database.connection import get_db_connection
 from entities.professor import Professor
 
 
 class DAOProfessor:
 
     def create(self, professor):
-        connection = get_connection()
+        connection = get_db_connection()
         try:
             cursor = connection.execute(
                 "INSERT INTO professor (nome, especialidade, experiencia, ativo) VALUES (?, ?, ?, ?)",
@@ -19,14 +19,14 @@ class DAOProfessor:
             connection.close()
 
     def find_all(self):
-        connection = get_connection()
+        connection = get_db_connection()
         try:
             cursor = connection.execute(
                 "SELECT id, nome, especialidade, experiencia, ativo FROM professor"
             )
             rows = cursor.fetchall()
             return [
-                Entity(
+                Professor(
                     nome=row[1],
                     especialidade=row[2],
                     experiencia=bool(row[3]),
@@ -39,7 +39,7 @@ class DAOProfessor:
             connection.close()
 
     def find_by_id(self, professor_id):
-        connection = get_connection()
+        connection = get_db_connection()
         try:
             cursor = connection.execute(
                 "SELECT id, nome, especialidade, experiencia, ativo FROM professor WHERE id = ?",
@@ -59,7 +59,7 @@ class DAOProfessor:
             connection.close()
 
     def update(self, professor):
-        connection = get_connection()
+        connection = get_db_connection()
         try:
             cursor = connection.execute(
                 "UPDATE professor SET nome = ?, especialidade = ?, experiencia = ?, ativo = ? WHERE id = ?",
@@ -77,7 +77,7 @@ class DAOProfessor:
             connection.close()
 
     def delete(self, professor_id):
-        connection = get_connection()
+        connection = get_db_connection()
         try:
             cursor = connection.execute(
                 "DELETE FROM professor WHERE id = ?",
