@@ -46,7 +46,7 @@ class Ui:
         nome = input("Nome do aluno: ")
         idade = self._ler_idade()
         ativo = self._ler_ativo()
-        opcoes = ", ".join(Aluno.CASAS_PERMITIDAS)
+        opcoes = ", ".join(Aluno.CASAS)
         casaMagica = input(f"Casa Mágica ({opcoes}): ")
         return nome, idade, ativo, casaMagica
 

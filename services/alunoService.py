@@ -16,8 +16,8 @@ class alunoService:
         if not isinstance(ativo, bool):
             raise ValueError("O status ativo deve ser um valor booleano.")
 
-        if casaMagica not in Entity.CASAS_PERMITIDAS:
-            opcoes = ", ".join(Entity.CASAS_PERMITIDAS)
+        if casaMagica not in Aluno.CASAS:
+            opcoes = ", ".join(Entity.CASAs)
             raise ValueError(f"Casa mágica inválida. Digite exatamente uma das opções: {opcoes}.")
 
     def create(self, nome, idade, ativo, casaMagica):
