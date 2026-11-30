@@ -1,4 +1,4 @@
-class Entity:
+class Aluno:
     CASAS = ("Corvinal", "Grifinória", "Sonserina", "Lufa-Lufa")
 
     def __init__(self, nome, idade, ativo, casaMagica, id=None):

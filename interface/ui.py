@@ -1,15 +1,16 @@
-from entities.entity import Entity
+from entities.entity import Aluno
+from entities.professor import Professor
 from repository.DAO_entity import DAOEntity
 from repository.DAOprofessor import DAOProfessor
-from services.service import Services
 from services.professorService import ProfessorService
+from services.alunoService import alunoService
 
 
 class Ui:
 
     def __init__(self):
-        self.aluno_services = Services(DAOEntity())
         self.professor_services = ProfessorService(DAOProfessor())
+        self.aluno_services = alunoService(DAOEntity())
         self.MENU_OPTIONS = [
             (1, "Professor", self.menu_entity_one),
             (2, "Aluno", self.menu_entity_two),
@@ -113,11 +114,15 @@ class Ui:
             return False
         raise ValueError("Valor booleano inválido. Informe S/N ou True/False.")
 
+    def _confirmar_exclusao(self, mensagem="Confirma a exclusão? (S/N): "):
+        resposta = input(mensagem).strip().upper()
+        return resposta == "S"
+
     def _solicitar_dados_aluno(self):
         nome = input("Nome do aluno: ")
         idade = self._ler_idade()
         ativo = self._ler_ativo()
-        opcoes = ", ".join(Entity.CASAS_PERMITIDAS)
+        opcoes = ", ".join(Aluno.CASAS)
         casaMagica = input(f"Casa Mágica ({opcoes}): ")
         return nome, idade, ativo, casaMagica
 
@@ -159,10 +164,88 @@ class Ui:
         print(f"Registro selecionado: {aluno}")
         confirmacao = input("Confirma a exclusão? (S/N): ").strip().upper()
         if confirmacao == "S":
+        if self._confirmar_exclusao():
             self.aluno_services.delete(aluno_id)
             print("Aluno excluído com sucesso!")
         else:
             print("Operação cancelada.")
+
+    def _excluir_em_lote(self):
+        print("\n--- EXCLUSÃO EM LOTE ---")
+        print("1 - Por Tipo (Casa Mágica)")
+        print("2 - Por Boolean (Ativo)")
+        print("3 - Por Integer (Idade)")
+        print("0 - Cancelar")
+
+        criterio = input("Escolha o critério de exclusão: ").strip()
+
+        if criterio == "0":
+            print("Operação cancelada.")
+            return
+
+        elif criterio == "1":
+            tipos = self.aluno_services.listar_tipos_existentes()
+            if tipos:
+                print(f"Tipos cadastrados atualmente: {', '.join(tipos)}")
+            casa = input("Informe a Casa Mágica para exclusão: ").strip()
+            qtd = self.aluno_services.contar_por_tipo(casa)
+            if qtd == 0:
+                print("Nenhum registro encontrado para esse critério.")
+                return
+            print(f"Quantidade de registros que serão excluídos: {qtd}")
+            if self._confirmar_exclusao("Confirma a exclusão em lote? (S/N): "):
+                removidos = self.aluno_services.excluir_por_tipo(casa)
+                print(f"{removidos} registro(s) excluído(s) com sucesso!")
+            else:
+                print("Operação cancelada.")
+
+        elif criterio == "2":
+            print("1 - True (Ativo)")
+            print("2 - False (Inativo)")
+            escolha = input("Selecione o valor booleano: ").strip()
+            if escolha == "1":
+                valor_bool = True
+            elif escolha == "2":
+                valor_bool = False
+            else:
+                raise ValueError("Opção inválida. Escolha 1 ou 2.")
+
+            qtd = self.aluno_services.contar_por_ativo(valor_bool)
+            if qtd == 0:
+                print("Nenhum registro encontrado para esse critério.")
+                return
+            print(f"Quantidade de registros que serão excluídos: {qtd}")
+            if self._confirmar_exclusao("Confirma a exclusão em lote? (S/N): "):
+                removidos = self.aluno_services.excluir_por_ativo(valor_bool)
+                print(f"{removidos} registro(s) excluído(s) com sucesso!")
+            else:
+                print("Operação cancelada.")
+
+        elif criterio == "3":
+            print("1 - Superior a (>)")
+            print("2 - Inferior a (<)")
+            op_escolha = input("Selecione a condição: ").strip()
+            if op_escolha == "1":
+                operador = ">"
+            elif op_escolha == "2":
+                operador = "<"
+            else:
+                raise ValueError("Opção inválida. Escolha 1 ou 2.")
+
+            idade_ref = self._ler_idade("Informe a idade de referência: ")
+            qtd = self.aluno_services.contar_por_idade(operador, idade_ref)
+            if qtd == 0:
+                print("Nenhum registro encontrado para esse critério.")
+                return
+            print(f"Quantidade de registros que serão excluídos: {qtd}")
+            if self._confirmar_exclusao("Confirma a exclusão em lote? (S/N): "):
+                removidos = self.aluno_services.excluir_por_idade(operador, idade_ref)
+                print(f"{removidos} registro(s) excluído(s) com sucesso!")
+            else:
+                print("Operação cancelada.")
+
+        else:
+            print("Critério inválido.")
 
     def show(self):
         while True:
@@ -221,6 +304,11 @@ class Ui:
                     print("Opção inválida. Tente novamente.")
             except ValueError as e:
                 print(f"Aviso: {e}")
+            if option == "0":
+                print("Voltando ao menu principal...")
+                break
+            else:
+                print("Opção Professor.")
 
     def menu_entity_two(self):
         while True:
@@ -231,6 +319,7 @@ class Ui:
             print("3 - Procurar Aluno por ID")
             print("4 - Atualizar Aluno por ID")
             print("5 - Excluir Aluno por ID")
+            print("6 - Excluir Alunos em Lote")
             print("0 - Voltar")
 
             option = input("Escolha uma opção: ").strip()
@@ -249,7 +338,10 @@ class Ui:
                     self._atualizar_aluno()
                 elif option == "5":
                     self._excluir_aluno()
+                elif option == "6":
+                    self._excluir_em_lote()
                 else:
                     print("Opção inválida. Tente novamente.")
             except ValueError as e:
                 print(f"Aviso: {e}")
+                
