@@ -1,8 +1,8 @@
-from database.connection import get_connection
+from database.connection import get_db_connection
 
 
 def install():
-    connection = get_connection()
+    connection = get_db_connection()
 
     try:
         connection.execute("DROP TABLE IF EXISTS aluno")
